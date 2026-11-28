@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 
 #define BUFFER_SIZE 5
 
@@ -9,16 +10,21 @@ typedef struct {
     int dem;
 } CircularBuffer;
 
-void push(CircularBuffer *cb, int value) {
-    if (cb->dem < BUFFER_SIZE) {
-        cb->buffer[cb->head] = value;
-        cb->dem++;
-        cb->head = (cb->head + 1) % BUFFER_SIZE;
+bool push(CircularBuffer *cb, int value) {
+    if (cb->dem >= BUFFER_SIZE) {
+        printf("Buffer day! Bo gia tri %d\n", value);
+        return false;
     }
+    cb->buffer[cb->head] = value;
+    cb->dem++;
+    cb->head = (cb->head + 1) % BUFFER_SIZE;
+    return true;
 }
 
 int pop (CircularBuffer *cb) {
-    if (cb->dem == 0) return -1;
+    if (cb->dem == 0) {
+        return -1;
+    }
     int a = cb->buffer[cb->tail];
     cb->tail = (cb->tail + 1) % BUFFER_SIZE;
     cb->dem--;
@@ -26,21 +32,29 @@ int pop (CircularBuffer *cb) {
 }
 
 void print(int x) {
-    printf("%d\n", x);
+    printf("Bo gia tri: %d\n", x);
 }
 
 int main() {
     CircularBuffer cb = {0};
-    push(&cb, 10);
-    push(&cb, 20);
-    push(&cb, 30);
+    for (int i = 1; i < 4; i++) {
+        if (push(&cb, i)) {
+            printf("Them gia tri: %d\n", i);
+        }
+    }
     print(pop(&cb));
-    push(&cb, 40);
-    push(&cb, 50);
-    push(&cb, 60);
-    push(&cb, 70);
+    for (int i = 4; i < 8; i++) {
+        if (push(&cb, i)) {
+            printf("Them gia tri: %d\n", i);
+        }
+    }
     for (int i = 0; i < 6; i++) {
-        print(pop(&cb));
+        int v = pop(&cb);
+        if(v < 0) {
+            printf("Het gia tri!\n");
+            break;
+        }
+        else print(v);
     }
     return 0;
 }

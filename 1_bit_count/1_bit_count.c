@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 //#define set_bit(x, n) ((x) |= (1U << (n)))
-//#define clear_bit(x, n) ((x) &= (1U << (n)))
+//#define clear_bit(x, n) ((x) &= ~(1U << (n)))
 //#define toggle_bit(x, n) ((x) ^= (1U << (n)))
 #define check_bit(x, n) (((x) >> (n)) & 1U)
 
@@ -27,9 +27,7 @@ int main() {
     uint8_t flags;
     printf("Nhap so can dem (0 - 255): ");
     scanf("%hhu", &flags);
-    int res1 = count_bit(flags);
-    printf("So bit 1 dem thuong la %d\n", res1);
-    int res2 = count_bit_fast(flags);
-    printf("So bit 1 dem nhanh la: %d", res2);
+    printf("So bit 1 dem thuong la %d\n", count_bit(flags));
+    printf("So bit 1 dem nhanh la: %d", count_bit_fast(flags));
     return 0;
 }
