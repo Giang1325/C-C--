@@ -1,0 +1,14 @@
+# ===== Sản phẩm build (tự sinh khi biên dịch) =====
+*.exe
+*.o
+*.obj
+*.out
+build/
+
+# ===== Cấu hình IDE riêng của từng máy =====
+.vscode/
+
+# ===== File rác hệ điều hành =====
+Thumbs.db
+desktop.ini
+.DS_Store

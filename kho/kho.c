@@ -13,7 +13,7 @@ void saoChep(void **pp, const void *nguon, int soByte) {
 int main() {
     int x = 12345;
     int *banSao = NULL;
-    saoChep((void**)&banSao, &x, sizeof(int));   // ← thêm lại (void**) ở đây
+    saoChep((void**)&banSao, &x, sizeof(int));
     printf("Gia tri ban sao: %d\n", *banSao);
     printf("Gia tri x goc: %d\n", x);
     free(banSao);

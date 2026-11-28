@@ -29,13 +29,3 @@
 | `volatile/` | Module 5 – Kiến trúc máy tính | Từ khóa `volatile`, mô phỏng con trỏ trỏ vào địa chỉ thanh ghi phần cứng (memory-mapped register) |
 | `mini_project/` | Tuần 8 – Mini-project tổng hợp | Mô phỏng bộ điều khiển thiết bị giả lập: kết hợp struct + bit-field, con trỏ hàm, circular buffer, union — không dùng `malloc`/`new` khi chạy |
 | `1+2+3+4/`, `1+2+3+4_hardcore/` | Khởi động | Bài tập làm quen vòng lặp, tính tổng cơ bản trước khi vào lộ trình chính |
-
-## Công cụ sử dụng
-
-- Trình biên dịch: `gcc` / `g++`
-- Kiểm tra lỗi bộ nhớ: `valgrind`
-- Tra cứu cú pháp: [cppreference.com](https://cppreference.com)
-
-## Bước tiếp theo
-
-Sau khi hoàn thành checklist tự đánh giá (hiểu con trỏ hàm, Stack/Heap, bitwise, padding/alignment, union, volatile, memory map), bước kế tiếp là chuyển sang lập trình vi điều khiển thật (STM32) — cấu hình GPIO/Ngắt/Timer/ADC bằng thao tác thanh ghi trực tiếp.
